@@ -1,0 +1,3 @@
+# Test and example fixture generation dependencies only.
+onnx>=1.17,<2
+pytest>=8,<10

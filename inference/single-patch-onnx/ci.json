@@ -1,0 +1,16 @@
+{
+  "python": "3.12",
+  "requirements": [
+    "requirements.txt",
+    "requirements-test.txt"
+  ],
+  "install_project": true,
+  "test_paths": [
+    "tests"
+  ],
+  "smoke": [
+    "python",
+    "examples/generate_fixtures.py",
+    "--verify"
+  ]
+}
