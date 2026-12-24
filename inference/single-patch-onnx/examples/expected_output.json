@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "provider": "CPUExecutionProvider",
+  "model_sha256": "4ca2ba8b8b0d0f214be6247694ea5ccfd8c901072b197a4660b62bf6828962d6",
+  "effective_input_config": {
+    "name": "patch",
+    "layout": "NCHW",
+    "dtype": "float32",
+    "shape": [
+      1,
+      3,
+      4,
+      4
+    ],
+    "band_order": [
+      "B04",
+      "B08",
+      "B12"
+    ]
+  },
+  "output": {
+    "name": "logits",
+    "shape": [
+      1,
+      2
+    ],
+    "dtype": "float32",
+    "values": [
+      [
+        -0.4375,
+        1.125
+      ]
+    ]
+  }
+}

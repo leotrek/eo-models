@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "input": {
+    "name": "patch",
+    "layout": "NCHW",
+    "dtype": "float32",
+    "shape": [1, 3, 4, 4],
+    "band_order": ["B04", "B08", "B12"]
+  },
+  "output": {
+    "name": "logits",
+    "dtype": "float32",
+    "shape": [1, 2]
+  }
+}
