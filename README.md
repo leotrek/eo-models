@@ -19,8 +19,8 @@ executable and testable project; contributors can work simultaneously in separat
 - Independently packaged synthetic reference: train, evaluate, infer, export and local timing.
 - Five contribution templates, offline tests, isolated changed-contribution CI and build workflows.
 
-The 15 catalog contributions below are **reserved, not implemented**. There are no production
-wildfire models, shared training framework, production optimization or hardware benchmark tools.
+The catalog includes a [thermal detection research baseline](models/wildfire/thermal-detection/).
+The remaining 14 contributions are reserved. No production wildfire models are included.
 
 ## Installation and CLI
 
@@ -48,7 +48,7 @@ GPU drivers and CUDA are never installed automatically. See [getting started](do
 ```text
 src/eo_models/core/        metadata, interfaces, validation, artifacts, exceptions
 src/eo_models/cli.py       lightweight CLI
-models/wildfire/           eight independent model contribution reservations
+models/wildfire/           thermal baseline and seven model reservations
 datasets/wildfire/         VIIRS weak-label generation reservation
 optimization/             three independent optimization reservations
 inference/                two standalone inference reservations
@@ -68,7 +68,7 @@ See [architecture](docs/architecture.md) and [metadata contracts](docs/model-met
 
 ## Contribution catalog
 
-| Planned contribution | Assigned directory |
+| Contribution | Assigned directory |
 | --- | --- |
 | U-Net active-fire segmentation | [unet-segmentation](models/wildfire/unet-segmentation/) |
 | MobileNetV3 image classification | [mobilenet-classification](models/wildfire/mobilenet-classification/) |

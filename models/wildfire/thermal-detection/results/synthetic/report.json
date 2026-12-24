@@ -1,0 +1,64 @@
+{
+  "sensor": "synthetic",
+  "time": "2025-01-01T00:00:00Z",
+  "config": {
+    "window": 15,
+    "neighbors": 40,
+    "mwir_k": 310,
+    "contrast_k": 10,
+    "sigma": 3,
+    "floor_k": 2
+  },
+  "method_bytes": 2841,
+  "scored": 3840,
+  "hotspots": 2,
+  "metrics": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "tn": 3838,
+    "excluded": 256,
+    "missed_coverage_positive": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_alarm_rate": 0.0
+  },
+  "python": "3.13.5",
+  "numpy": "2.5.5",
+  "benchmark": {
+    "schema_version": "1.0",
+    "model_identifier": "wildfire.thermal-context",
+    "model_version": "1.0.0",
+    "artifact_sha256": "fd7da915f56af7d76c9548de55db3e2797b4596f786aed01ddffd5cad9ec6706",
+    "gpu": null,
+    "available_memory_bytes": null,
+    "hardware_identifier": "arm64 CPU",
+    "cpu_architecture": "arm64",
+    "cpu_model": "arm",
+    "operating_system": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "backend": "scipy",
+    "backend_version": "1.18.1",
+    "precision": "float32",
+    "input_shape": [
+      1,
+      2,
+      64,
+      64
+    ],
+    "input_layout": "NCHW",
+    "batch_axis": 0,
+    "batch_size": 1,
+    "threads": {
+      "environment": {}
+    },
+    "warmup_iterations": 1,
+    "measured_iterations": 5,
+    "mean_latency_ms": 0.13877502642571926,
+    "median_latency_ms": 0.13562501408159733,
+    "p95_latency_ms": 0.14682491309940815,
+    "peak_process_memory_bytes": 76070912,
+    "methodology": "One CPU scene per call, CHW after removing batch axis. Wall time excludes IO. Process high-water RSS includes loading and warmup.",
+    "timestamp": "2026-12-24T09:30:14.673170+00:00"
+  }
+}

@@ -1,0 +1,40 @@
+schema_version: '1.0'
+identifier: wildfire.thermal-context
+name: Contextual thermal hotspot detector
+version: 1.0.0
+architecture: Dual band local background statistics
+application_domain: Active fire research
+task: semantic_segmentation
+description: Pixelwise thermal anomalies with abstention and heuristic confidence.
+license: Apache-2.0
+training_datasets: []
+artifact:
+  location: model.py
+  sha256: fd7da915f56af7d76c9548de55db3e2797b4596f786aed01ddffd5cad9ec6706
+  format: python-source
+input:
+  sensor: GOES-16 ABI or FOREST F002-IR1
+  modality: thermal
+  bands: [LWIR, MWIR]
+  shape: [2, null, null]
+  dtype: float32
+  layout: CHW
+  channel_axis: 0
+  normalization:
+    method: none
+    description: Calibrated brightness temperature in kelvin plus a separate HW validity mask
+output:
+  shape: [null, null]
+  format: heuristic confidence
+  layout: HW
+  semantics: NaN unknown, zero background, scores at least 0.5 indicate candidates.
+  classes:
+    - {id: 0, name: background, description: No anomaly detected}
+    - {id: 1, name: hotspot, description: Potential thermal anomaly}
+supported_backends: [scipy]
+hardware_architectures: [arm64, amd64]
+precisions: [float32]
+benchmark_references: [results/goes16/benchmark.json]
+known_limitations:
+  - Sun glint and industrial heat can produce false detections.
+  - The GOES proxy reference shares sensor observations.
