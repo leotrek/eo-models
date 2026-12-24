@@ -1,7 +1,7 @@
 # Independent contribution roadmap
 
-The foundation and synthetic reference are implemented. All contributions below
-are **planned**, not implemented. Every issue can proceed independently and owns
+The foundation, synthetic reference and thermal detection research baseline (#5) are implemented.
+The remaining contributions are planned. Every issue can proceed independently and owns
 its own implementation, adapters, dependencies, config, tests, docs and examples.
 No issue depends on another unfinished issue or another LeoTrek repository.
 

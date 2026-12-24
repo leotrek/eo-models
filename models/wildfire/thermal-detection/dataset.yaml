@@ -1,0 +1,22 @@
+schema_version: '1.0'
+identifier: goes16.conus.20240582101
+version: '1.0'
+source_url: https://registry.opendata.aws/noaa-goes/
+license: NOAA Open Data Dissemination terms, attribution requested, no endorsement
+sensor: GOES-16 ABI
+acquisition_dates:
+  start: '2024-02-27T21:01:17.4Z'
+  end: '2024-02-27T21:03:55.9Z'
+  description: Single CONUS scan across both CMIP channels and FDCC
+geographic_coverage:
+  description: ABI CONUS fixed grid, 1500 rows and 2500 columns
+  crs: Geostationary projection at 75 degrees west, sweep x
+bands: [C14, C07]
+spatial_resolution: {x: 2, y: 2, unit: km, description: Nominal at nadir}
+label_type: thermal_anomaly
+label_generation_methodology: FDCC DQF 0 fire and 1 fire-free land. Ignore other codes.
+split_methodology: Evaluation only. No fitting. Compare same scan and exact pixel.
+known_limitations:
+  - Shared sensor inputs and cloud exclusions introduce selection bias.
+citations:
+  - NOAA GOES-16 ABI Level 2 CMIPC and FDCC via NOAA Open Data Dissemination

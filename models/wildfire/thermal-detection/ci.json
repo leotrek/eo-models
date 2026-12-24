@@ -1,0 +1,1 @@
+{"python":"3.13","requirements":["requirements-inference.txt","requirements-test.txt"],"install_project":false,"test_paths":["tests"],"smoke":["python","predict.py"]}

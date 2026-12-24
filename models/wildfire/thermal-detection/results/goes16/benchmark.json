@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "model_identifier": "wildfire.thermal-context",
+  "model_version": "1.0.0",
+  "artifact_sha256": "fd7da915f56af7d76c9548de55db3e2797b4596f786aed01ddffd5cad9ec6706",
+  "gpu": null,
+  "available_memory_bytes": null,
+  "hardware_identifier": "arm64 CPU",
+  "cpu_architecture": "arm64",
+  "cpu_model": "arm",
+  "operating_system": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "backend": "scipy",
+  "backend_version": "1.18.1",
+  "precision": "float32",
+  "input_shape": [
+    1,
+    2,
+    1500,
+    2500
+  ],
+  "input_layout": "NCHW",
+  "batch_axis": 0,
+  "batch_size": 1,
+  "threads": {
+    "environment": {}
+  },
+  "warmup_iterations": 1,
+  "measured_iterations": 5,
+  "mean_latency_ms": 94.90950861945748,
+  "median_latency_ms": 95.05404205992818,
+  "p95_latency_ms": 95.44473341666162,
+  "peak_process_memory_bytes": 401014784,
+  "methodology": "One CPU scene per call, CHW after removing batch axis. Wall time excludes IO. Process high-water RSS includes loading and warmup.",
+  "timestamp": "2026-12-24T09:30:16.730068+00:00"
+}

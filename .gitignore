@@ -230,3 +230,9 @@ __marimo__/
 *.ckpt
 *.engine
 data/
+
+# Local thermal runs and licensed derivatives (also excluded from source builds).
+/models/wildfire/thermal-detection/results/ororatech/
+/models/wildfire/thermal-detection/results/*/local/
+/models/wildfire/thermal-detection/results/**/*.npz
+.DS_Store

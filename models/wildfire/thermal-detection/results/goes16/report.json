@@ -1,0 +1,66 @@
+{
+  "sensor": "G16-ABI",
+  "time": "2024-02-27T21:01:17.4Z",
+  "config": {
+    "window": 15,
+    "neighbors": 40,
+    "mwir_k": 310,
+    "contrast_k": 10,
+    "sigma": 3,
+    "floor_k": 2
+  },
+  "method_bytes": 2841,
+  "scored": 3702785,
+  "hotspots": 204,
+  "metrics": {
+    "tp": 152,
+    "fp": 31,
+    "fn": 73,
+    "tn": 639569,
+    "excluded": 3110175,
+    "missed_coverage_positive": 12,
+    "precision": 0.8306010928961749,
+    "recall": 0.6755555555555556,
+    "f1": 0.7450980392156863,
+    "false_alarm_rate": 4.8467792370231395e-05
+  },
+  "python": "3.13.5",
+  "numpy": "2.5.5",
+  "benchmark": {
+    "schema_version": "1.0",
+    "model_identifier": "wildfire.thermal-context",
+    "model_version": "1.0.0",
+    "artifact_sha256": "fd7da915f56af7d76c9548de55db3e2797b4596f786aed01ddffd5cad9ec6706",
+    "gpu": null,
+    "available_memory_bytes": null,
+    "hardware_identifier": "arm64 CPU",
+    "cpu_architecture": "arm64",
+    "cpu_model": "arm",
+    "operating_system": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "backend": "scipy",
+    "backend_version": "1.18.1",
+    "precision": "float32",
+    "input_shape": [
+      1,
+      2,
+      1500,
+      2500
+    ],
+    "input_layout": "NCHW",
+    "batch_axis": 0,
+    "batch_size": 1,
+    "threads": {
+      "environment": {}
+    },
+    "warmup_iterations": 1,
+    "measured_iterations": 5,
+    "mean_latency_ms": 94.90950861945748,
+    "median_latency_ms": 95.05404205992818,
+    "p95_latency_ms": 95.44473341666162,
+    "peak_process_memory_bytes": 401014784,
+    "methodology": "One CPU scene per call, CHW after removing batch axis. Wall time excludes IO. Process high-water RSS includes loading and warmup.",
+    "timestamp": "2026-12-24T09:30:16.730068+00:00"
+  },
+  "firms_url": "https://firms.modaps.eosdis.nasa.gov/map/#m:advanced;d:2024-02-27;l:sta_detections,fires_viirs_snpp,fires_viirs_noaa20,fires_viirs_noaa21,fires_modis_aqua,fires_modis_terra,earth;@-88.626312,19.031700,14.00z",
+  "firms_week_url": "https://firms.modaps.eosdis.nasa.gov/map/#m:advanced;d:2024-02-21..2024-02-27,2024-02-27;l:sta_detections,fires_viirs_snpp,fires_viirs_noaa20,fires_viirs_noaa21,fires_modis_aqua,fires_modis_terra,earth;@-88.626312,19.031700,14.00z"
+}
