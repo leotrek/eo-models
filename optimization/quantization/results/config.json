@@ -1,0 +1,31 @@
+{
+  "seed": 10,
+  "calibration_seed": 11,
+  "evaluation_seed": 12,
+  "calibration_count": 64,
+  "evaluation_count": 256,
+  "shape": [
+    1,
+    2,
+    16,
+    16
+  ],
+  "bands": [
+    "red",
+    "nir"
+  ],
+  "strategy": "static MinMax QDQ S8S8 MatMul",
+  "atol": {
+    "float32": 1e-05,
+    "float16": 0.002,
+    "int8": 0.04
+  },
+  "numpy": "2.5.5",
+  "onnx": "1.23.2",
+  "runtime": "1.32.0",
+  "sha256": {
+    "float32": "d0b5aa0948d6597c752d7af6b43a8ff0ccec5c5c43c0263256796c79ab396dc1",
+    "float16": "69a4bdd2647e2bc006cfd7411bba566fb936706e0b2ba44161729369aebdc941",
+    "int8": "a2c916e722c7e3604cd045a0b4ab7eb2799fa5de817aa4e40a2924d9061b6665"
+  }
+}
