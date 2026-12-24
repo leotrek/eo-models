@@ -1,0 +1,10 @@
+hardware: local-cpu
+layout: NCHW
+height: 64
+width: 64
+batch: 1
+threads: 1
+warmups: 10
+iterations: 100
+seed: 15
+provider: CPUExecutionProvider
