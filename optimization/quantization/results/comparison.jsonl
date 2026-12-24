@@ -1,0 +1,3 @@
+{"precision": "float32", "sha256": "d0b5aa0948d6597c752d7af6b43a8ff0ccec5c5c43c0263256796c79ab396dc1", "bytes": 4262, "synthetic_accuracy": 0.9453125, "accuracy_drop": 0.0, "agreement": 1.0, "max_error": 5.066394805908203e-06, "real_eo_accuracy": null}
+{"precision": "float16", "sha256": "69a4bdd2647e2bc006cfd7411bba566fb936706e0b2ba44161729369aebdc941", "bytes": 2280, "synthetic_accuracy": 0.9453125, "accuracy_drop": 0.0, "agreement": 1.0, "max_error": 0.00015038251876831055, "real_eo_accuracy": null}
+{"precision": "int8", "sha256": "a2c916e722c7e3604cd045a0b4ab7eb2799fa5de817aa4e40a2924d9061b6665", "bytes": 2112, "synthetic_accuracy": 0.94921875, "accuracy_drop": -0.00390625, "agreement": 0.99609375, "max_error": 0.021468937397003174, "real_eo_accuracy": null}
