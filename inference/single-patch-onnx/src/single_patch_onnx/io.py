@@ -25,7 +25,6 @@ from single_patch_onnx.errors import (
 
 _SHA256_PATTERN = re.compile(r"^[0-9a-fA-F]{64}$")
 _ALLOWED_NUMERIC_KINDS = frozenset({"i", "u", "f"})
-_HASH_CHUNK_BYTES = 1024 * 1024
 
 
 def validate_local_file(
@@ -53,32 +52,41 @@ def normalize_sha256(digest: str) -> str:
     return digest.lower()
 
 
-def compute_sha256(path: Path) -> str:
-    """Compute lowercase hexadecimal SHA-256 digest of a local file."""
-    hasher = hashlib.sha256()
-    try:
-        with path.open("rb") as handle:
-            while chunk := handle.read(_HASH_CHUNK_BYTES):
-                hasher.update(chunk)
-    except OSError as exc:
-        raise ChecksumMismatchError(f"Failed to read model bytes from {path}: {exc}") from exc
-    return hasher.hexdigest().lower()
-
-
 def verify_model_sha256(model_path: str | Path, expected_sha256: str) -> str:
-    """Verify ONNX model file SHA-256 before constructing an InferenceSession."""
+    """Return the normalized digest after verifying the local model."""
+    return load_verified_model(model_path, expected_sha256)[1]
+
+
+def load_verified_model(model_path: str | Path, expected_sha256: str) -> tuple[bytes, str]:
+    """Return the exact bytes verified for inference and their digest."""
     expected = normalize_sha256(expected_sha256)
     local_model = validate_local_file(
         model_path,
         label="model",
         error_type=ChecksumMismatchError,
     )
-    actual = compute_sha256(local_model)
+    try:
+        model_bytes = local_model.read_bytes()
+    except OSError as exc:
+        raise ChecksumMismatchError(
+            f"Failed to read model bytes from {local_model}: {exc}"
+        ) from exc
+    actual = hashlib.sha256(model_bytes).hexdigest()
     if not hmac.compare_digest(actual, expected):
         raise ChecksumMismatchError(
             f"SHA-256 mismatch for {local_model}: expected {expected}, got {actual}"
         )
-    return actual
+    return model_bytes, actual
+
+
+def protect_sources(target: Path, *sources: str | Path) -> None:
+    """Reject output paths that refer to a source, including filesystem aliases."""
+    try:
+        resolved = target.resolve()
+        if resolved.exists() and any(resolved.samefile(source) for source in sources):
+            raise OutputError(f"Output must be separate from model, config and input: {target}")
+    except (OSError, RuntimeError) as exc:
+        raise OutputError(f"Cannot check output path {target}: {exc}") from exc
 
 
 def load_chw_patch(patch_path: str | Path, input_config: InputConfig) -> npt.NDArray[np.float32]:
@@ -194,14 +202,6 @@ def atomic_write_json(
                     f"Refusing to overwrite existing output file {target}; "
                     "pass --overwrite to replace"
                 ) from exc
-            except OSError:
-                if target.exists() or target.is_symlink():
-                    raise OutputExistsError(
-                        f"Refusing to overwrite existing output file {target}; "
-                        "pass --overwrite to replace"
-                    ) from None
-                os.replace(tmp_path, target)
-                tmp_path = None
             else:
                 tmp_path.unlink(missing_ok=True)
                 tmp_path = None

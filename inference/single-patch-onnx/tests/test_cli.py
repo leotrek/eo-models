@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 from conftest import EXPECTED_OUTPUT_PATH, PROJECT_ROOT, FixtureBundle
 
 from single_patch_onnx.cli import main
@@ -112,3 +113,41 @@ def test_example_generate_fixtures_verify_subprocess() -> None:
     )
     assert result.returncode == 0, f"stderr={result.stderr}\nstdout={result.stdout}"
     assert "Verified single-patch ONNX inference" in result.stdout
+
+
+@pytest.mark.parametrize("source", ["model_path", "config_path", "patch_path"])
+@pytest.mark.parametrize("alias", ["direct", "hardlink", "symlink"])
+def test_overwrite_preserves_sources(
+    tmp_path: Path, valid_bundle: FixtureBundle, source: str, alias: str
+) -> None:
+    original: Path = getattr(valid_bundle, source)
+    before = original.read_bytes()
+    target = tmp_path / "alias.json"
+    if alias == "direct":
+        target = original
+    elif alias == "hardlink":
+        target.hardlink_to(original)
+    else:
+        try:
+            target.symlink_to(original)
+        except OSError as exc:
+            pytest.skip(f"Symlinks unavailable: {exc}")
+
+    result = main(
+        [
+            "--model",
+            str(valid_bundle.model_path),
+            "--sha256",
+            valid_bundle.sha256,
+            "--config",
+            str(valid_bundle.config_path),
+            "--input",
+            str(valid_bundle.patch_path),
+            "--output",
+            str(target),
+            "--overwrite",
+        ]
+    )
+    assert result == ExitCode.OUTPUT_ERROR
+    assert target.samefile(original)
+    assert original.read_bytes() == before

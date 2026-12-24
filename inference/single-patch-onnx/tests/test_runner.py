@@ -78,13 +78,16 @@ def test_checksum_mismatch_aborts_before_inference_session(
     assert not out_path.exists()
 
 
-def test_explicit_cpu_provider_passed(
+def test_cpu_session_uses_verified_bytes_even_if_model_changes(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, valid_bundle: FixtureBundle
 ) -> None:
     captured_providers: list[list[str] | None] = []
     real_session_cls = ort.InferenceSession
 
     def spy_session(path_or_bytes: Any, *args: Any, **kwargs: Any) -> Any:
+        valid_bundle.model_path.write_bytes(b"replaced after verification")
+        assert isinstance(path_or_bytes, bytes)
+        assert hashlib.sha256(path_or_bytes).hexdigest() == valid_bundle.sha256
         captured_providers.append(kwargs.get("providers"))
         return real_session_cls(path_or_bytes, *args, **kwargs)
 

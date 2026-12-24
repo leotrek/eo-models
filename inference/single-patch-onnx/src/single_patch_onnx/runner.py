@@ -14,8 +14,8 @@ from single_patch_onnx.io import (
     atomic_write_json,
     check_output_writable,
     load_chw_patch,
-    validate_local_file,
-    verify_model_sha256,
+    load_verified_model,
+    protect_sources,
 )
 
 CPU_PROVIDER = "CPUExecutionProvider"
@@ -118,19 +118,16 @@ def run_inference(
     """Validate checksum, patch, and ONNX signature, run CPU inference, and write strict JSON."""
     config = load_config(config_path)
     out_target = check_output_writable(output_path, overwrite=overwrite)
-    verified_digest = verify_model_sha256(model_path, expected_sha256)
-    local_model = validate_local_file(
-        model_path,
-        label="model",
-        error_type=SignatureMismatchError,
-    )
+    model_bytes, verified_digest = load_verified_model(model_path, expected_sha256)
     nchw_patch = load_chw_patch(input_path, config.input)
 
+    protect_sources(out_target, model_path, config_path, input_path)
+
     try:
-        session = ort.InferenceSession(str(local_model), providers=[CPU_PROVIDER])
+        session = ort.InferenceSession(model_bytes, providers=[CPU_PROVIDER])
     except Exception as exc:
         raise SignatureMismatchError(
-            f"Failed to create ONNX Runtime CPU session for {local_model}: {exc}"
+            f"Failed to create ONNX Runtime CPU session for {model_path}: {exc}"
         ) from exc
 
     validate_session_signature(session, config)
